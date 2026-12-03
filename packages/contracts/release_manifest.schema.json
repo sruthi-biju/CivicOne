@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://municipal.gov.in/schemas/release-manifest.v1.json",
+  "title": "SignedReleaseManifest",
+  "description": "Cryptographically signed release manifest authorizing atomic publication of verified policy passages.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "manifest_id",
+    "version",
+    "created_at",
+    "effective_from",
+    "created_by",
+    "approved_by",
+    "document_hashes",
+    "passage_count",
+    "withdrawn_document_ids",
+    "signer_key_id",
+    "ed25519_signature"
+  ],
+  "properties": {
+    "manifest_id": { "type": "string", "minLength": 8, "maxLength": 64 },
+    "version": { "type": "string", "pattern": "^[a-zA-Z0-9._-]{1,64}$" },
+    "created_at": { "type": "string", "format": "date-time" },
+    "effective_from": { "type": "string", "format": "date-time" },
+    "created_by": { "type": "string", "minLength": 2, "maxLength": 128 },
+    "approved_by": { "type": "string", "minLength": 2, "maxLength": 128 },
+    "document_hashes": {
+      "type": "object",
+      "additionalProperties": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+    },
+    "passage_count": { "type": "integer", "minimum": 0 },
+    "withdrawn_document_ids": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "previous_manifest_id": { "type": ["string", "null"] },
+    "signer_key_id": { "type": "string", "minLength": 4, "maxLength": 64 },
+    "ed25519_signature": { "type": "string", "minLength": 64 }
+  }
+}

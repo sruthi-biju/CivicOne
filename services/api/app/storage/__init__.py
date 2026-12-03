@@ -1,0 +1,1 @@
+"""Separated object storage package."""

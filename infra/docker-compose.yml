@@ -1,0 +1,75 @@
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_DB: citizen_inquiry
+      POSTGRES_USER: cia_app
+      POSTGRES_PASSWORD: ${CIA_POSTGRES_PASSWORD:-change_me_in_production}
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U cia_app -d citizen_inquiry"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  minio:
+    image: minio/minio:latest
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: ${CIA_MINIO_USER:-cia_storage}
+      MINIO_ROOT_PASSWORD: ${CIA_MINIO_PASSWORD:-change_me_in_production}
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    volumes:
+      - miniodata:/data
+
+  api-public:
+    build:
+      context: ..
+      dockerfile: infra/Dockerfile.api
+    environment:
+      CIA_ENVIRONMENT: production
+      CIA_SERVICE_BOUNDARY: public_answer
+      CIA_DATABASE_URL: postgresql+psycopg://cia_app:${CIA_POSTGRES_PASSWORD:-change_me_in_production}@postgres:5432/citizen_inquiry
+      CIA_PUBLIC_READONLY_DATABASE_URL: ${CIA_PUBLIC_READONLY_DATABASE_URL:-postgresql+psycopg://cia_app:change_me_in_production@postgres:5432/citizen_inquiry}
+      CIA_LLM_PROVIDER: ${CIA_LLM_PROVIDER:-disabled}
+    ports:
+      - "8001:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  api-gateway:
+    build:
+      context: ..
+      dockerfile: infra/Dockerfile.api
+    environment:
+      CIA_ENVIRONMENT: production
+      CIA_SERVICE_BOUNDARY: all
+      CIA_DATABASE_URL: postgresql+psycopg://cia_app:${CIA_POSTGRES_PASSWORD:-change_me_in_production}@postgres:5432/citizen_inquiry
+      CIA_LLM_PROVIDER: ${CIA_LLM_PROVIDER:-disabled}
+    ports:
+      - "8000:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  web:
+    build:
+      context: ..
+      dockerfile: infra/Dockerfile.web
+    environment:
+      NEXT_PUBLIC_API_BASE_URL: http://localhost:8000
+      CIA_API_INTERNAL_URL: http://api-gateway:8000
+    ports:
+      - "3000:3000"
+    depends_on:
+      - api-gateway
+
+volumes:
+  pgdata:
+  miniodata:

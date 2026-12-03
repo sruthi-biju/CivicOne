@@ -1,0 +1,12 @@
+FROM python:3.13-slim
+
+WORKDIR /app
+COPY packages/contracts /app/packages/contracts
+COPY services/api /app/services/api
+COPY services/workers /app/services/workers
+
+RUN pip install --no-cache-dir "/app/services/api[postgres]"
+
+WORKDIR /app/services/api
+EXPOSE 8000
+CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]

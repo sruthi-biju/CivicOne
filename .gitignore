@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Node / Next.js
+node_modules/
+apps/web/.next/
+apps/web/out/
+apps/web/coverage/
+*.tsbuildinfo
+
+# Local runtime state (never commit secrets or local data)
+.env
+.env.local
+.env.*.local
+data/
+*.db
+*.sqlite
+*.sqlite3
+*.key
+*.pem
+
+# Logs
+*.log
+logs/

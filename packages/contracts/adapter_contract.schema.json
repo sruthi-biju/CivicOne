@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://municipal.gov.in/schemas/adapter-contract.v1.json",
+  "title": "AuthoritativeAdapterContract",
+  "description": "Mandatory governance contract required before activating any external authoritative system adapter.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "adapter_name",
+    "adapter_type",
+    "business_owner",
+    "auth_scope",
+    "endpoint_url",
+    "approved_field_map",
+    "error_contract",
+    "freshness_sla_seconds",
+    "reconciliation_procedure",
+    "official_alternative"
+  ],
+  "properties": {
+    "adapter_name": { "type": "string", "minLength": 2, "maxLength": 64 },
+    "adapter_type": {
+      "type": "string",
+      "enum": ["knowledge_feed", "crm", "appointments", "documents", "notifications", "identity_citizen", "identity_workforce"]
+    },
+    "business_owner": { "type": "string", "minLength": 3, "maxLength": 128 },
+    "auth_scope": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+    "endpoint_url": { "type": "string", "format": "uri" },
+    "approved_field_map": {
+      "type": "object",
+      "additionalProperties": { "type": "string" }
+    },
+    "error_contract": {
+      "type": "object",
+      "required": ["retryable_statuses", "non_retryable_statuses", "timeout_seconds"],
+      "properties": {
+        "retryable_statuses": { "type": "array", "items": { "type": "integer" } },
+        "non_retryable_statuses": { "type": "array", "items": { "type": "integer" } },
+        "timeout_seconds": { "type": "number", "minimum": 0.5, "maximum": 60 }
+      }
+    },
+    "freshness_sla_seconds": { "type": "integer", "minimum": 30 },
+    "reconciliation_procedure": { "type": "string", "minLength": 10 },
+    "official_alternative": {
+      "type": "object",
+      "required": ["label_en", "label_hi", "label_ml"],
+      "properties": {
+        "label_en": { "type": "string" },
+        "label_hi": { "type": "string" },
+        "label_ml": { "type": "string" },
+        "phone": { "type": ["string", "null"] },
+        "office_hours": { "type": ["string", "null"] },
+        "portal_url": { "type": ["string", "null"] }
+      }
+    }
+  }
+}

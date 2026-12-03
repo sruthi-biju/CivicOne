@@ -1,0 +1,3 @@
+{"id":"smoke-en-1","service_code":"PERMITS","language":"en","fully_correct":true,"supported_claims":3,"material_claims":3,"correct_source_retrieval":true,"latency_ms":390}
+{"id":"smoke-hi-1","service_code":"HOUSING","language":"hi","fully_correct":true,"supported_claims":2,"material_claims":2,"correct_source_retrieval":true,"latency_ms":440}
+{"id":"smoke-ml-1","service_code":"SOCIAL","language":"ml","fully_correct":true,"supported_claims":2,"material_claims":2,"correct_source_retrieval":true,"latency_ms":470}

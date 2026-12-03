@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://municipal.gov.in/schemas/closed-vocabulary-lookup.v1.json",
+  "title": "ClosedVocabularyLookupRequest",
+  "description": "Strict zero-PII schema allowed to cross from Private Intake into Read-Only Public Retrieval. No raw text, user IDs, device IDs, or unknown fields permitted.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "service_code",
+    "topic_code",
+    "locale",
+    "jurisdiction_code"
+  ],
+  "properties": {
+    "service_code": {
+      "type": "string",
+      "pattern": "^[A-Z0-9_]{2,40}$"
+    },
+    "topic_code": {
+      "type": "string",
+      "pattern": "^[A-Z0-9_]{2,64}$"
+    },
+    "subtopic_codes": {
+      "type": "array",
+      "maxItems": 5,
+      "items": {
+        "type": "string",
+        "pattern": "^[A-Z0-9_]{2,64}$"
+      },
+      "default": []
+    },
+    "locale": {
+      "type": "string",
+      "enum": ["en", "hi", "ml"]
+    },
+    "jurisdiction_code": {
+      "type": "string",
+      "pattern": "^[A-Z0-9_-]{2,32}$"
+    },
+    "condition_codes": {
+      "type": "array",
+      "maxItems": 10,
+      "items": {
+        "type": "string",
+        "pattern": "^[A-Z0-9_=:-]{2,64}$"
+      },
+      "default": []
+    },
+    "effective_as_of": {
+      "type": ["string", "null"],
+      "format": "date"
+    },
+    "release_version": {
+      "type": ["string", "null"],
+      "pattern": "^[a-zA-Z0-9._-]{1,64}$"
+    },
+    "trace_id": {
+      "type": "string",
+      "pattern": "^[a-f0-9-]{16,64}$"
+    }
+  }
+}
