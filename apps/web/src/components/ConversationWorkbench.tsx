@@ -327,7 +327,7 @@ export function ConversationWorkbench({
                 <span className="live-dot" aria-hidden="true" />
               </strong>
               <small style={{ color: "var(--slate-500)" }}>
-                Multi-turn context retained privately · Zero-PII public lookup · Signed citations only
+                Official Policy Guidance · Context retained privately · Verified sources only
               </small>
             </div>
           </div>
@@ -659,7 +659,7 @@ export function ConversationWorkbench({
                   <span />
                 </span>
                 <span style={{ fontSize: "0.88rem", color: "var(--slate-500)" }}>
-                  Verifying closed-vocabulary topic &amp; signed policy records...
+                  Searching verified municipal records...
                 </span>
               </div>
             </div>
@@ -698,7 +698,7 @@ export function ConversationWorkbench({
             {recording ? <MicOff size={18} aria-hidden="true" /> : <Mic size={18} aria-hidden="true" />}
           </button>
 
-          <label htmlFor="chat-composer-input" className="skip-link">
+          <label htmlFor="chat-composer-input" className="sr-only">
             {t.questionLabel}
           </label>
           <textarea

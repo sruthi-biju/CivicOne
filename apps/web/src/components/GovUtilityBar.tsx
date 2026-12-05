@@ -1,17 +1,16 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Eye, Landmark, Moon, Sun, Type } from "lucide-react";
+import { Landmark, Moon, Sun, Type } from "lucide-react";
 
 type FontScale = "sm" | "md" | "lg";
 type ThemeMode = "light" | "dark";
 
 /**
- * CivicOne Government Utility Bar:
+ * CivicOne Top Utility Bar:
  * - Tricolor top accent strip
  * - Font scaling controls (A- / A / A+)
- * - Dark Mode / Light Mode toggle (persisted in localStorage, WCAG AA readable palette)
- * - Screen Reader / Skip-to-Main quick link
+ * - Dark Mode / Light Mode toggle (persisted in localStorage)
  */
 export function GovUtilityBar() {
   const [fontScale, setFontScale] = useState<FontScale>("md");
@@ -43,21 +42,14 @@ export function GovUtilityBar() {
   return (
     <>
       <div className="tricolor-strip" aria-hidden="true" />
-      <div className="gov-utility-bar" role="region" aria-label="CivicOne accessibility and display controls">
+      <div className="gov-utility-bar" role="region" aria-label="CivicOne display controls">
         <div className="container gov-utility-inner">
           <div className="gov-utility-left">
             <Landmark size={15} aria-hidden="true" />
-            <strong>CivicOne · Municipal Digital Public Infrastructure</strong>
-            <span aria-hidden="true">|</span>
-            <span>GIGW &amp; WCAG 2.2 AA</span>
+            <strong>CivicOne · Official Municipal Services Portal</strong>
           </div>
 
           <div className="gov-utility-right">
-            <a href="#main-content" className="util-btn" style={{ textDecoration: "none" }}>
-              <Eye size={13} aria-hidden="true" />
-              Skip to Main
-            </a>
-
             <span style={{ display: "inline-flex", alignItems: "center", gap: "0.2rem" }} aria-label="Text size controls">
               <Type size={13} aria-hidden="true" />
               <button

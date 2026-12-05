@@ -1,9 +1,10 @@
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, vi } from "vitest";
 import { fireEvent, render, screen } from "@testing-library/react";
 import "@testing-library/jest-dom";
 import { DICTIONARIES, SUPPORTED_LOCALES } from "@/i18n/dictionaries";
 import { EmergencyBanner } from "@/components/EmergencyBanner";
 import { GovUtilityBar } from "@/components/GovUtilityBar";
+import { ScrollToTopButton } from "@/components/ScrollToTopButton";
 
 describe("CivicOne Trilingual Dictionary Parity (EN / HI / ML)", () => {
   it("contains identical non-empty keys and CivicOne branding across English, Hindi, and Malayalam", () => {
@@ -59,5 +60,15 @@ describe("CivicOne Utility Bar (Font Scale & Dark Mode)", () => {
 
     fireEvent.click(screen.getByRole("button", { name: /Switch to light mode/i }));
     expect(document.documentElement.dataset.theme).toBe("light");
+    expect(screen.queryByText(/Skip to Main/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/GIGW|WCAG/i)).not.toBeInTheDocument();
+  });
+
+  it("renders floating Go to top button and triggers smooth scroll", () => {
+    const scrollMock = vi.fn();
+    window.scrollTo = scrollMock;
+    render(<ScrollToTopButton />);
+    fireEvent.click(screen.getByRole("button", { name: /Go to top of page/i }));
+    expect(scrollMock).toHaveBeenCalledWith({ top: 0, behavior: "smooth" });
   });
 });

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ShieldCheck, Scale, FileText, Globe } from "lucide-react";
+import { ShieldCheck, Scale, Globe } from "lucide-react";
 import { DICTIONARIES, type SupportedLocale } from "@/i18n/dictionaries";
 import { CivicEmblem } from "@/components/CivicEmblem";
 
@@ -16,7 +16,7 @@ export function SiteFooter({ locale }: { locale: SupportedLocale }) {
               <strong style={{ color: "#ffffff", fontSize: "0.98rem" }}>{t.siteTitle}</strong>
             </div>
             <p style={{ margin: 0 }}>
-              Public answers cite cryptographically signed, agency-approved records. Personal casework and documents remain strictly inside authenticated agency systems.
+              Public answers cite verified, agency-approved municipal records. Personal casework and documents stay protected inside official departmental systems.
             </p>
           </div>
 
@@ -41,31 +41,28 @@ export function SiteFooter({ locale }: { locale: SupportedLocale }) {
             </h3>
             <ul>
               <li><Link href={`/${locale}#citizen-charter`}>Citizen Service Charter</Link></li>
-              <li><Link href={`/${locale}/private`}>DPDP Data Erasure &amp; Retention Notice</Link></li>
-              <li><Link href={`/${locale}#accessibility-statement`}>GIGW &amp; WCAG 2.2 AA Accessibility</Link></li>
-              <li><Link href={`/${locale}/ask`}>Report Policy Error / Grievance Redressal</Link></li>
+              <li><Link href={`/${locale}/private`}>Data Privacy &amp; Erasure Rights</Link></li>
+              <li><Link href={`/${locale}#accessibility-statement`}>Accessibility Statement</Link></li>
+              <li><Link href={`/${locale}/ask`}>Report an Error / Grievance Redressal</Link></li>
             </ul>
           </div>
 
           <div>
             <h3 style={{ display: "flex", alignItems: "center", gap: "0.4rem" }}>
               <ShieldCheck size={16} aria-hidden="true" />
-              Assurance &amp; Operations
+              Help &amp; Operations
             </h3>
             <ul>
-              <li><Link href="/staff">Workforce Protected Entry (MFA)</Link></li>
-              <li><Link href="/status">Independent Service Status</Link></li>
-              <li>Zero-PII Closed-Vocabulary Retrieval</li>
-              <li>CERT-In 180-Day Separated ICT Logging</li>
+              <li><Link href="/staff">Municipal Staff Portal</Link></li>
+              <li><Link href="/status">Live Service Status</Link></li>
+              <li><Link href={`/${locale}/private?intent=speak_to_staff`}>Speak to Staff / Assisted Help</Link></li>
+              <li>Verified Public Policy Archive</li>
             </ul>
           </div>
         </div>
 
         <div className="footer-bottom">
-          <span style={{ display: "inline-flex", alignItems: "center", gap: "0.4rem" }}>
-            <FileText size={14} aria-hidden="true" />
-            Standards Baseline: GIGW · WCAG 2.2 AA · DPDP Rules · CERT-In · NIST GenAI Risk Profile
-          </span>
+          <span>© 2026 CivicOne · Official Municipal Services Portal</span>
           <span>Languages: English · हिन्दी · മലയാളം</span>
         </div>
       </div>

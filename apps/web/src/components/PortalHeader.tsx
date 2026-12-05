@@ -24,9 +24,6 @@ export function PortalHeader({ locale, currentPathSuffix = "" }: PortalHeaderPro
 
   return (
     <>
-      <a href="#main-content" className="skip-link">
-        {t.skipToContent}
-      </a>
       <GovUtilityBar />
 
       <header className="site-header" role="banner">

@@ -106,7 +106,7 @@ export default async function PublicHomePage({
               <span>
                 {statusData?.status === "operational"
                   ? "Verified Civic Portal · Operational"
-                  : "Official Municipal Portal · Offline-Resilient Mode"}
+                  : "Official Municipal Services Portal"}
               </span>
             </div>
 
@@ -142,7 +142,9 @@ export default async function PublicHomePage({
             />
             <div className="hero-image-caption">
               <ShieldCheck size={14} aria-hidden="true" />
-              Release: {statusData?.active_policy_release || "Awaiting agency publication"}
+              {statusData?.active_policy_release
+                ? `Policy Release: ${statusData.active_policy_release}`
+                : "Verified Municipal Service Center"}
             </div>
           </div>
         </section>
@@ -159,8 +161,8 @@ export default async function PublicHomePage({
           <div className="trust-pill">
             <span className="icon-circle"><Lock size={20} aria-hidden="true" /></span>
             <div>
-              <strong style={{ display: "block", fontSize: "0.9rem" }}>Zero-PII Retrieval</strong>
-              <small style={{ color: "var(--slate-500)" }}>Closed-vocabulary boundary protects privacy</small>
+              <strong style={{ display: "block", fontSize: "0.9rem" }}>Private &amp; Anonymous</strong>
+              <small style={{ color: "var(--slate-500)" }}>Personal details stay out of public search</small>
             </div>
           </div>
           <div className="trust-pill">
@@ -173,8 +175,8 @@ export default async function PublicHomePage({
           <div className="trust-pill">
             <span className="icon-circle"><CheckCircle2 size={20} aria-hidden="true" /></span>
             <div>
-              <strong style={{ display: "block", fontSize: "0.9rem" }}>No-JS Resilient</strong>
-              <small style={{ color: "var(--slate-500)" }}>WCAG 2.2 AA &amp; GIGW accessible design</small>
+              <strong style={{ display: "block", fontSize: "0.9rem" }}>Accessible for All</strong>
+              <small style={{ color: "var(--slate-500)" }}>Built for slow connections &amp; assistive tools</small>
             </div>
           </div>
         </section>
@@ -238,7 +240,7 @@ export default async function PublicHomePage({
             role="search"
             style={{ display: "flex", gap: "0.5rem", marginBottom: "1.25rem", flexWrap: "wrap" }}
           >
-            <label htmlFor="directory-search" className="skip-link">
+            <label htmlFor="directory-search" className="sr-only">
               {t.searchPlaceholder}
             </label>
             <input
@@ -318,13 +320,13 @@ export default async function PublicHomePage({
             </div>
             <div className="step-node">
               <span className="step-num">2</span>
-              <strong>Zero-PII Classification</strong>
-              <small>Your text stays private; only allowlisted topic codes enter public policy search.</small>
+              <strong>Private Topic Routing</strong>
+              <small>Your text stays private; only approved service topics enter public policy search.</small>
             </div>
             <div className="step-node">
               <span className="step-num">3</span>
               <strong>Verified Evidence Check</strong>
-              <small>Exact reviewed cards &amp; signed policy excerpts with deterministic claim verification.</small>
+              <small>Agency-reviewed answer cards and signed policy excerpts verified against official sources.</small>
             </div>
             <div className="step-node">
               <span className="step-num">4</span>
@@ -353,7 +355,7 @@ export default async function PublicHomePage({
 
           <details className="gov-faq">
             <summary>
-              <span>How is my personal data protected under DPDP Rules?</span>
+              <span>How is my personal data protected?</span>
               <Lock size={16} aria-hidden="true" />
             </summary>
             <p style={{ marginBottom: 0 }}>

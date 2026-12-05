@@ -59,7 +59,7 @@ export default function StaffWorkspacePage() {
       id: "manager",
       label: "Department Manager Oversight",
       icon: BarChart3,
-      desc: "Backlog, escalations, and disputed closures with small-group disclosure suppression (k<5).",
+      desc: "Backlog, escalations, and disputed closures with privacy-protected group reporting.",
     },
     {
       id: "knowledge",
@@ -84,7 +84,7 @@ export default function StaffWorkspacePage() {
             <CivicEmblem size={46} />
             <div>
               <h1>CivicOne Staff Operations</h1>
-              <p>Protected workforce boundary · MFA &amp; phishing-resistant auth required for privileged roles</p>
+              <p>Protected Municipal Staff Portal · Multi-factor sign-in required</p>
             </div>
           </div>
           <div className="header-actions">
@@ -145,7 +145,7 @@ export default function StaffWorkspacePage() {
             )}
           </div>
           <p style={{ marginBottom: 0, marginTop: "0.5rem", color: "var(--slate-700)" }}>
-            Every access decision, publication, privilege change, and case transition is appended to a tamper-evident hash chain. Infrastructure access (`IT_OPS`) confers <strong>zero routine case-reading permission</strong>.
+            Every access decision, publication, privilege change, and case transition is securely audited. Infrastructure administrators do not have routine access to citizens&apos; private case records.
           </p>
         </section>
 
